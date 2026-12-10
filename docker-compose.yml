@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - '127.0.0.1:21288:8080'
+    volumes:
+      - workshop:/aisle/state
+volumes:
+  workshop:

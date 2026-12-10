@@ -1,0 +1,11 @@
+{
+  "return": "active-card",
+  "mount": "active",
+  "clock": "cardclock",
+  "epoch": 2,
+  "source": "meter",
+  "inspector": "lee",
+  "rack": "aisle",
+  "camera": "eye",
+  "sequence": 7
+}

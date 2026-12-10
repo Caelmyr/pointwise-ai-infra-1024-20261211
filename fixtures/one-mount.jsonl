@@ -1,0 +1,8 @@
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "before", "channel": "model", "source": "camera", "clock": "camclock", "epoch": 1, "tick": 700, "sequence": 7, "response": 100}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "before", "channel": "chart", "source": "meter", "clock": "cardclock", "epoch": 1, "tick": 700, "sequence": 7, "response": 100}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "after", "channel": "model", "source": "camera", "clock": "camclock", "epoch": 1, "tick": 750, "sequence": 7, "response": 112}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "after", "channel": "chart", "source": "meter", "clock": "cardclock", "epoch": 1, "tick": 750, "sequence": 7, "response": 112}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "before", "channel": "model", "source": "camera", "clock": "camclock", "epoch": 1, "tick": 800, "sequence": 8, "response": 103}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "before", "channel": "chart", "source": "meter", "clock": "cardclock", "epoch": 1, "tick": 800, "sequence": 8, "response": 103}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "after", "channel": "model", "source": "camera", "clock": "camclock", "epoch": 1, "tick": 850, "sequence": 8, "response": 115}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "after", "channel": "chart", "source": "meter", "clock": "cardclock", "epoch": 1, "tick": 850, "sequence": 8, "response": 115}

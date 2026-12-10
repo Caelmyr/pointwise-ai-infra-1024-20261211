@@ -1,0 +1,11 @@
+{
+  "return": "old-card",
+  "mount": "old",
+  "clock": "cardclock",
+  "epoch": 1,
+  "source": "meter",
+  "inspector": "lee",
+  "rack": "aisle",
+  "camera": "eye",
+  "sequence": 7
+}

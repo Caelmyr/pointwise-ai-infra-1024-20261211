@@ -1,0 +1,7 @@
+[project]
+name = "aislecheck"
+version = "1.4.0"
+requires-python = ">=3.11"
+dependencies = []
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]

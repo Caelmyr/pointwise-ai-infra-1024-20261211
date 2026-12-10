@@ -1,0 +1,5 @@
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "before", "channel": "model", "source": "camera", "clock": "camclock", "epoch": 1, "tick": 100, "sequence": 7, "response": 100}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "before", "channel": "chart", "source": "meter", "clock": "cardclock", "epoch": 1, "tick": 105, "sequence": 7, "response": 100}
+{"rack": "aisle", "camera": "eye", "mount": "active", "phase": "after", "channel": "model", "source": "camera", "clock": "camclock", "epoch": 2, "tick": 100, "sequence": 7, "response": 112}
+{"rack": "aisle", "camera": "eye", "mount": "active", "phase": "after", "channel": "chart", "source": "meter", "clock": "cardclock", "epoch": 2, "tick": 104, "sequence": 7, "response": 112}
+{"rack": "aisle", "camera": "eye", "mount": "old", "phase": "after", "channel": "chart", "source": "meter", "clock": "cardclock", "epoch": 3, "tick": 104, "sequence": 7, "response": 100}
