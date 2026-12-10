@@ -10,7 +10,11 @@ CREATE TABLE IF NOT EXISTS work (
     camera TEXT NOT NULL,
     sequence INTEGER NOT NULL,
     reserved_mount TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','closed'))
+    status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','closed')),
+    promise TEXT,
+    expected_clock TEXT,
+    expected_epoch INTEGER,
+    expected_source TEXT
 );
 CREATE TABLE IF NOT EXISTS returns (
     id TEXT PRIMARY KEY,
@@ -27,6 +31,21 @@ CREATE TABLE IF NOT EXISTS returns (
 CREATE INDEX IF NOT EXISTS work_by_status ON work (status, number);
 """
 
+SCOPE_COLUMNS = (
+    ('promise', 'TEXT'),
+    ('expected_clock', 'TEXT'),
+    ('expected_epoch', 'INTEGER'),
+    ('expected_source', 'TEXT'),
+)
+
+
+def migrate_scope(db):
+    """Add appointment evidence-binding columns to ledgers created by earlier versions."""
+    existing = {row['name'] for row in db.execute('PRAGMA table_info(work)')}
+    for name, declaration in SCOPE_COLUMNS:
+        if name not in existing:
+            db.execute(f'ALTER TABLE work ADD COLUMN {name} {declaration}')
+
 
 @contextmanager
 def ledger(path, write=False):
@@ -38,6 +57,7 @@ def ledger(path, write=False):
         db.executescript(DDL)
         db.execute('BEGIN IMMEDIATE' if write else 'BEGIN')
         with db:
+            migrate_scope(db)
             yield db
 
 

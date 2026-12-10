@@ -29,7 +29,8 @@ def parser():
         'access-plan': ('kit',), 'availability': ('rack',),
         'scan': ('material',), 'clocks': ('material', 'mapping'), 'clock-diff': ('first', 'second'),
         'paired': ('material', 'rack'), 'survey': ('material', 'channel'), 'review': ('material', 'rack'),
-        'recommendations': ('material',), 'kit': ('kit','rack','camera','previous','active'),
+        'recommendations': ('material',), 'net-change': ('material', 'mapping'),
+        'kit': ('kit','rack','camera','previous','active'),
         'reserve': ('kit','mount','order'), 'open': ('kit','sequence'), 'return': ('order','certificate'),
         'permit': ('kit',), 'order': ('order',), 'operations': ('rack',), 'outstanding': (), 'demo': (),
     }
@@ -39,6 +40,32 @@ def parser():
             sub.add_argument(field, type=int if field == 'sequence' else str)
         if action in ('paired','recommendations'):
             sub.add_argument('--threshold', type=int, default=5)
+        if action == 'net-change':
+            sub.add_argument('--rack', default=None)
+            sub.add_argument('--camera', default=None)
+            sub.add_argument('--max-gap', dest='max_gap', type=int, default=2)
+        if action == 'open':
+            sub.add_argument('--promise', default=None,
+                             help='explicit recheck promise, e.g. historical-comparability')
+            sub.add_argument('--expected-clock', dest='expected_clock', default=None,
+                             help='appointed color-card clock name the return must carry')
+            sub.add_argument('--expected-epoch', dest='expected_epoch', type=int, default=None,
+                             help='appointed clock generation (epoch) the return must carry')
+            sub.add_argument('--expected-source', dest='expected_source', default=None,
+                             help='appointed independent evidence source, e.g. meter')
+    schedule = group.add_parser('schedule',
+                                help='run the clock-paired diagnosis and bind one explicit strategy to an appointment')
+    schedule.add_argument('material')
+    schedule.add_argument('mapping')
+    schedule.add_argument('--kit', required=True)
+    schedule.add_argument('--rack', default='aisle')
+    schedule.add_argument('--camera', default='eye')
+    schedule.add_argument('--previous', default='old')
+    schedule.add_argument('--active', default='active')
+    schedule.add_argument('--order', required=True)
+    schedule.add_argument('--choice', required=True, choices=('historical', 'active'))
+    schedule.add_argument('--sequence', type=int, default=None)
+    schedule.add_argument('--max-gap', dest='max_gap', type=int, default=2)
     loadtest = group.add_parser('bench')
     loadtest.add_argument('--pairs', type=int, default=800)
     loadtest.add_argument('--cycles', type=int, default=5)

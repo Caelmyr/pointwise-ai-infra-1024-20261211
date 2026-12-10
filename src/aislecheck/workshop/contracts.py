@@ -10,6 +10,10 @@ class Order:
     sequence: int
     reserved_mount: str
     status: str
+    promise: str | None = None
+    expected_clock: str | None = None
+    expected_epoch: int | None = None
+    expected_source: str | None = None
 
     def describe(self):
         return {
@@ -20,6 +24,10 @@ class Order:
             'sequence': self.sequence,
             'reserved_mount': self.reserved_mount,
             'status': self.status,
+            'promise': self.promise,
+            'appointment_clock': self.expected_clock,
+            'appointment_epoch': self.expected_epoch,
+            'appointment_source': self.expected_source,
         }
 
 
